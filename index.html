@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dune Pre-Show Briefing — Timeline & Character Map</title>
+<style>
+  :root {
+    --sand: #c2a878;
+    --deep: #1a140f;
+    --accent: #e8c07a;
+    --card: #2a221c;
+    --text: #f0e6d6;
+    --muted: #a89880;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--deep);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 1.5rem;
+  }
+  h1 { text-align: center; color: var(--accent); font-weight: 300; letter-spacing: 2px; margin-bottom: 0.5rem; }
+  .subtitle { text-align: center; color: var(--muted); margin-bottom: 2rem; font-size: 0.95rem; }
+  .tabs { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; }
+  .tab {
+    background: transparent; border: 1px solid var(--sand); color: var(--sand);
+    padding: 0.6rem 1.4rem; cursor: pointer; border-radius: 4px; font-size: 0.95rem;
+  }
+  .tab.active { background: var(--sand); color: var(--deep); }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    padding-left: 2rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.4rem;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--sand);
+  }
+  .marker {
+    position: relative;
+    margin-bottom: 1.8rem;
+    cursor: pointer;
+    padding: 0.8rem 1rem;
+    background: var(--card);
+    border-radius: 6px;
+    border-left: 3px solid var(--accent);
+    transition: transform 0.15s;
+  }
+  .marker:hover { transform: translateX(4px); }
+  .marker::before {
+    content: '';
+    position: absolute;
+    left: -1.75rem;
+    top: 1.2rem;
+    width: 12px;
+    height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    border: 2px solid var(--deep);
+  }
+  .marker h3 { color: var(--accent); font-size: 1.05rem; margin-bottom: 0.3rem; }
+  .marker p { color: var(--muted); font-size: 0.92rem; }
+  .detail {
+    display: none;
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid #3d3328;
+    color: var(--text);
+    font-size: 0.9rem;
+  }
+  .marker.open .detail { display: block; }
+
+  /* Character Map */
+  .char-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .char-card {
+    background: var(--card);
+    border-radius: 8px;
+    padding: 1.2rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: border-color 0.15s;
+  }
+  .char-card:hover { border-color: var(--sand); }
+  .char-card h3 { color: var(--accent); margin-bottom: 0.4rem; }
+  .char-card .short { color: var(--muted); font-size: 0.9rem; }
+  .char-card .full {
+    display: none;
+    margin-top: 0.7rem;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  .char-card.open .full { display: block; }
+
+  /* Modal / Popup */
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+  }
+  .overlay.show { display: flex; }
+  .popup {
+    background: var(--card);
+    max-width: 420px;
+    width: 90%;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--sand);
+    position: relative;
+  }
+  .popup h3 { color: var(--accent); margin-bottom: 0.6rem; }
+  .popup p { font-size: 0.95rem; }
+  .close {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.8rem;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 1.4rem;
+    cursor: pointer;
+  }
+  .term {
+    color: var(--accent);
+    border-bottom: 1px dotted var(--accent);
+    cursor: pointer;
+  }
+  .note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 2rem;
+  }
+</style>
+</head>
+<body>
+
+<h1>DUNE PRE-SHOW BRIEFING</h1>
+<p class="subtitle">Interactive Timeline & Character Map — Films 1 & 2 into Part Three</p>
+
+<div class="tabs">
+  <button class="tab active" data-tab="timeline">Timeline</button>
+  <button class="tab" data-tab="characters">Character Map</button>
+  <button class="tab" data-tab="terms">Key Terms</button>
+</div>
+
+<!-- TIMELINE -->
+<section id="timeline" class="section active">
+  <div class="timeline">
+
+    <div class="marker">
+      <h3>The Trap is Set</h3>
+      <p>House Atreides is given control of Arrakis.</p>
+      <div class="detail">Emperor Shaddam IV and the Harkonnens have already planned the destruction of the Atreides. Control of the spice is the real prize. Paul and Jessica arrive on a world that will reshape them.</div>
+    </div>
+
+    <div class="marker">
+      <h3>Fall of House Atreides</h3>
+      <p>The Harkonnens attack. Duke Leto dies. Paul and Jessica escape.</p>
+      <div class="detail">Duncan Idaho sacrifices himself to buy them time. Paul and his mother are forced into the deep desert, beginning their transformation from nobles into something the Fremen will recognize.</div>
+    </div>
+
+    <div class="marker">
+      <h3>Taken In by the Fremen</h3>
+      <p>Stilgar’s group accepts them. Paul meets Chani and proves himself.</p>
+      <div class="detail">Paul fights and kills Jamis, earning a place among the Fremen. He begins learning their ways, riding sandworms, and forming a bond with Chani that is personal rather than prophetic.</div>
+    </div>
+
+    <div class="marker">
+      <h3>Jessica Becomes Reverend Mother</h3>
+      <p>Jessica drinks the Water of Life and survives.</p>
+      <div class="detail">She becomes a Fremen Reverend Mother. The ritual awakens her unborn daughter Alia with the ancestral memories of all previous Reverend Mothers. Jessica also begins reinforcing the messianic prophecy among the Fremen.</div>
+    </div>
+
+    <div class="marker">
+      <h3>Paul Drinks the Water of Life</h3>
+      <p>Paul gains full prescience and is recognized as the Lisan al-Gaib.</p>
+      <div class="detail">He sees possible futures clearly, including the terrible cost of the path ahead. He also learns the secret that Jessica is the Baron Harkonnen’s daughter, making him Harkonnen by blood. The Fremen declare him their messiah.</div>
+    </div>
+
+    <div class="marker">
+      <h3>Victory and the Throne</h3>
+      <p>Paul defeats the Harkonnens and forces the Emperor to yield.</p>
+      <div class="detail">He kills Feyd-Rautha in single combat, marries Princess Irulan for political legitimacy, and claims the Imperial throne. He does this knowing the holy war will follow.</div>
+    </div>
+
+    <div class="marker">
+      <h3>Chani Leaves / The Jihad Begins</h3>
+      <p>Chani rejects the messianic role and leaves. The holy war starts.</p>
+      <div class="detail">Chani has never fully accepted the prophecy the way many Fremen have. She leaves Paul. He orders the Fremen to attack the other Great Houses, launching the galaxy-wide jihad he once tried to avoid.</div>
+    </div>
+
+    <div class="marker">
+      <h3>Bridge to Part Three</h3>
+      <p>Years later: Paul rules, the cost is immense, and conspiracies form.</p>
+      <div class="detail">Paul is Emperor. The jihad has killed tens of billions. His prescience is both power and prison. Old allies and new enemies (Bene Gesserit, Tleilaxu, and others) move against him. The story shifts from conquest to the personal and political price of absolute power. This is the world *Dune: Part Three* enters.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CHARACTERS -->
+<section id="characters" class="section">
+  <div class="char-grid">
+
+    <div class="char-card">
+      <h3>Paul Atreides (Muad’Dib)</h3>
+      <p class="short"><strong>Timothée Chalamet</strong> — The Kwisatz Haderach who accepted the messianic role. Now Emperor.</p>
+      <div class="full">Torn between the man he was and the myth that has grown around him. His prescience shows him terrible futures, yet he cannot find a clean way out of the path he chose. The central tension of Part Three is the cost of that choice.</div>
+    </div>
+
+    <div class="char-card">
+      <h3>Chani</h3>
+      <p class="short"><strong>Zendaya</strong> — Fremen warrior and Paul’s true partner. Skeptical of the prophecy.</p>
+      <div class="full">In the films she leaves him when he takes the throne. Her independence and refusal to fully submit to the messianic narrative remain a key emotional and thematic counterweight to Paul’s power.</div>
+    </div>
+
+    <div class="char-card">
+      <h3>Lady Jessica</h3>
+      <p class="short"><strong>Rebecca Ferguson</strong> — Paul’s mother. Bene Gesserit who became a Fremen Reverend Mother.</p>
+      <div class="full">She helped shape the prophecy among the Fremen and carries the secret of Harkonnen blood. Her choices continue to ripple through the family and the political order.</div>
+    </div>
+
+    <div class="char-card">
+      <h3>Stilgar</h3>
+      <p class="short"><strong>Javier Bardem</strong> — Fremen leader who fully embraces Paul as the Lisan al-Gaib.</p>
+      <div class="full">Represents the power and danger of absolute faith. His devotion gives Paul an army and a religion, but it also locks both of them into roles that become difficult to escape.</div>
+    </div>
+
+    <div class="char-card">
+      <h3>Princess Irulan</h3>
+      <p class="short"><strong>Florence Pugh</strong> — Daughter of the former Emperor. Paul’s political wife.</p>
+      <div class="full">The marriage gives Paul legitimacy. She remains connected to Bene Gesserit interests and is more than a ceremonial figure in the new order.</div>
+    </div>
+
+    <div class="char-card">
+      <h3>Alia Atreides</h3>
+      <p class="short"><strong>Anya Taylor-Joy</strong> — Paul’s sister, awakened in the womb with ancestral memory.</p>
+      <div class="full">By the time of Part Three she is an adult with growing influence and the weight of other lives inside her mind.</div>
+    </div>
+
+    <div class="char-card">
+      <h3>Duncan Idaho (Hayt)</h3>
+      <p class="short"><strong>Jason Momoa</strong> — Paul’s former mentor who died in the first film.</p>
+      <div class="full">In the Messiah story he returns through Tleilaxu genetic technology as a ghola named Hayt. His presence raises questions of loyalty, memory, and what can be restored.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TERMS -->
+<section id="terms" class="section">
+  <div style="max-width: 700px; margin: 0 auto;">
+    <p style="margin-bottom: 1.2rem;">Click any term for a short, non-spoiler explanation.</p>
+    <p>
+      <span class="term" data-term="bene">Bene Gesserit</span> ·
+      <span class="term" data-term="kwisatz">Kwisatz Haderach</span> ·
+      <span class="term" data-term="lisan">Lisan al-Gaib</span> ·
+      <span class="term" data-term="spice">Spice (melange)</span> ·
+      <span class="term" data-term="water">Water of Life</span> ·
+      <span class="term" data-term="fremen">Fremen</span> ·
+      <span class="term" data-term="jihad">Jihad / Holy War</span> ·
+      <span class="term" data-term="prescience">Prescience</span> ·
+      <span class="term" data-term="arrakis">Arrakis</span>
+    </p>
+  </div>
+</section>
+
+<p class="note">Spoiler-light for Dune: Part Three. Designed for non-readers and anyone who needs a clear reset before the December 18, 2026 release.</p>
+
+<!-- POPUP -->
+<div class="overlay" id="overlay">
+  <div class="popup">
+    <button class="close" id="close">&times;</button>
+    <h3 id="popup-title"></h3>
+    <p id="popup-body"></p>
+  </div>
+</div>
+
+<script>
+const terms = {
+  bene: {
+    title: "Bene Gesserit",
+    body: "A powerful sisterhood of women trained in politics, observation, and subtle control of mind and body. They run a long-term breeding program aimed at producing the Kwisatz Haderach and have seeded prophecies across many worlds, including Arrakis."
+  },
+  kwisatz: {
+    title: "Kwisatz Haderach",
+    body: "The male figure the Bene Gesserit breeding program is designed to create. He would possess extraordinary prescient and mental abilities. Paul becomes this figure, though not in the way the Sisterhood intended."
+  },
+  lisan: {
+    title: "Lisan al-Gaib",
+    body: "The Fremen name for the prophesied messiah from another world. The Bene Gesserit planted versions of this prophecy centuries earlier. Paul is recognized as its fulfillment by many Fremen."
+  },
+  spice: {
+    title: "Spice (melange)",
+    body: "The most valuable substance in the universe. Found only on Arrakis, it extends life, expands consciousness, and makes safe interstellar travel possible. Whoever controls the spice controls the Imperium."
+  },
+  water: {
+    title: "Water of Life",
+    body: "A toxic liquid produced by young sandworms. In the Fremen Reverend Mother ritual it is transformed and consumed. Jessica and later Paul survive it, gaining profound ancestral and prescient awareness."
+  },
+  fremen: {
+    title: "Fremen",
+    body: "The indigenous people of Arrakis. Hardened by the desert, they are formidable fighters and have a deep culture shaped by scarcity of water and the presence of sandworms. Not all of them view Paul the same way."
+  },
+  jihad: {
+    title: "Jihad / Holy War",
+    body: "The galaxy-wide religious war fought in Paul’s name after he takes the throne. He sees it coming in his visions and tries to avoid it, yet it begins at the end of Part Two. Its human cost is central to the story that follows."
+  },
+  prescience: {
+    title: "Prescience",
+    body: "The ability to see possible futures. Paul gains it fully after drinking the Water of Life. It is both a source of power and a trap: once he can see the paths clearly, many choices begin to feel locked in."
+  },
+  arrakis: {
+    title: "Arrakis",
+    body: "The desert planet also called Dune. It is the sole source of the spice. Its ecology, sandworms, and Fremen culture are central to everything that happens in the story."
+  }
+};
+
+// Tabs
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+
+// Timeline markers
+document.querySelectorAll('.marker').forEach(m => {
+  m.addEventListener('click', () => m.classList.toggle('open'));
+});
+
+// Character cards
+document.querySelectorAll('.char-card').forEach(c => {
+  c.addEventListener('click', () => c.classList.toggle('open'));
+});
+
+// Terms
+const overlay = document.getElementById('overlay');
+const popupTitle = document.getElementById('popup-title');
+const popupBody = document.getElementById('popup-body');
+
+document.querySelectorAll('.term').forEach(term => {
+  term.addEventListener('click', () => {
+    const data = terms[term.dataset.term];
+    popupTitle.textContent = data.title;
+    popupBody.textContent = data.body;
+    overlay.classList.add('show');
+  });
+});
+
+document.getElementById('close').addEventListener('click', () => overlay.classList.remove('show'));
+overlay.addEventListener('click', (e) => {
+  if (e.target === overlay) overlay.classList.remove('show');
+});
+</script>
+
+</body>
+</html>
